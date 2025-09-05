@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  php:
+    build:
+      context: ./php-fpm-docker
+      dockerfile: Dockerfile
+    container_name: wp-php74
+    networks:
+      - wpnet
+    volumes:
+      - ./wordpress:/var/www/html
+
+  wordpress:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ubuntu-wordpress
+    ports:
+      - "8080:80"
+    volumes:
+      - ./wordpress:/var/www/html
+    networks:
+      - wpnet
+
+volumes:
+  wordpress:
+
+networks:
+  wpnet:
+    driver: bridge
